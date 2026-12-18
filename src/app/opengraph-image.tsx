@@ -101,7 +101,8 @@ export default async function Image() {
             display: "flex",
           }}
         >
-          {salones.map((s) => s.nombre).join(" · ")}
+          {/* Espacio sin corte dentro de cada nombre, para no partir "Studio Gaby". */}
+          {salones.map((s) => s.nombre.replaceAll(" ", "\u00a0")).join(" · ")}
         </div>
       </div>
     </div>,

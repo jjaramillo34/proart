@@ -1,4 +1,14 @@
-import { Button, Card, Column, Feedback, Grid, Heading, Row, SmartLink, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Card,
+  Column,
+  Feedback,
+  Grid,
+  Heading,
+  Row,
+  SmartLink,
+  Text,
+} from "@once-ui-system/core";
 import type { Metadata } from "next";
 import { compartir } from "@/lib/compartir";
 import { notFound } from "next/navigation";
@@ -6,7 +16,15 @@ import { FrutaArte } from "@/components/FrutaArte";
 import { Mapa } from "@/components/Mapa";
 import { Portada } from "@/components/Portada";
 import { getFotos } from "@/lib/fotos";
-import { aPie, comoLlegar, enGoogleMaps, getSalon, metros, siguiente, vecinos } from "@/lib/salones";
+import {
+  aPie,
+  comoLlegar,
+  enGoogleMaps,
+  getSalon,
+  metros,
+  siguiente,
+  vecinos,
+} from "@/lib/salones";
 import { encuestaDe } from "@/resources/encuestas";
 import { salones } from "@/resources/salones";
 
@@ -23,7 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: salon.nombre,
     description: descripcion,
-    ...compartir(`${salon.nombre} · Salones de Ambato`, descripcion, `/salones/${salon.slug}`),
+    ...compartir(
+      `${salon.nombre} · Salones de Ambato`,
+      descripcion,
+      `/salones/${salon.slug}`,
+    ),
   };
 }
 
@@ -39,7 +61,11 @@ export default async function SalonPage({ params }: Props) {
   return (
     <Column as="main" fillWidth horizontal="center" gap="104">
       {/* Cabecera en el color de su fruta, con la fruta colgando del borde */}
-      <Column fillWidth horizontal="center" className={`ficha tono-${salon.fruta}`}>
+      <Column
+        fillWidth
+        horizontal="center"
+        className={`ficha tono-${salon.fruta}`}
+      >
         <FrutaArte fruta={salon.fruta} className="fichaFruta" />
         <Grid
           maxWidth="l"
@@ -51,18 +77,33 @@ export default async function SalonPage({ params }: Props) {
           m={{ gap: "32" }}
           s={{ columns: 1 }}
         >
-          <Column gap="32" paddingTop="24" paddingBottom="24" style={{ alignSelf: "center" }}>
-            <SmartLink href="/#salones" prefixIcon="arrowLeft" className="tinta">
+          <Column
+            gap="32"
+            paddingTop="24"
+            paddingBottom="24"
+            style={{ alignSelf: "center" }}
+          >
+            <SmartLink
+              href="/#salones"
+              prefixIcon="arrowLeft"
+              className="tinta"
+            >
               Todos los salones
             </SmartLink>
             <Column gap="16">
               <Text textVariant="label-default-m" className="tinta fichaTipo">
-                {salon.descripcion ?? "Salón de belleza"} · {salon.barrio ?? "Ficoa"}
+                {salon.descripcion ?? "Salón de belleza"} ·{" "}
+                {salon.barrio ?? "Ficoa"}
               </Text>
               <h1 className="fichaNombre">{salon.nombre}</h1>
               <Row gap="8" vertical="center">
                 <span className="tinta">
-                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
                     <path
                       fill="none"
                       stroke="currentColor"
@@ -81,7 +122,12 @@ export default async function SalonPage({ params }: Props) {
                 Cómo llegar
               </Button>
               {salon.whatsapp && (
-                <Button size="l" variant="secondary" href={`https://wa.me/${salon.whatsapp}`} prefixIcon="chat">
+                <Button
+                  size="l"
+                  variant="secondary"
+                  href={`https://wa.me/${salon.whatsapp}`}
+                  prefixIcon="chat"
+                >
                   WhatsApp
                 </Button>
               )}
@@ -96,7 +142,11 @@ export default async function SalonPage({ params }: Props) {
                 </Button>
               )}
               {salon.instagram && (
-                <Button size="l" variant="secondary" href={`https://instagram.com/${salon.instagram}`}>
+                <Button
+                  size="l"
+                  variant="secondary"
+                  href={`https://instagram.com/${salon.instagram}`}
+                >
                   Instagram
                 </Button>
               )}
@@ -119,7 +169,11 @@ export default async function SalonPage({ params }: Props) {
                 )}
                 {encuesta && (
                   <Column gap="4">
-                    <span className="fichaDato">{encuesta.anos} años</span>
+                    <span className="fichaDato">
+                      {encuesta.anos < 1
+                        ? `${Math.round(encuesta.anos * 12)} meses`
+                        : `${encuesta.anos} ${encuesta.anos === 1 ? "año" : "años"}`}
+                    </span>
                     <Text textVariant="body-default-s" className="tinta">
                       {encuesta.anosEtiqueta ?? "abierto"}
                     </Text>
@@ -127,7 +181,9 @@ export default async function SalonPage({ params }: Props) {
                 )}
                 {salon.valoracion && (
                   <Column gap="4">
-                    <span className="fichaDato">{salon.valoracion.nota.toFixed(1)} ★</span>
+                    <span className="fichaDato">
+                      {salon.valoracion.nota.toFixed(1)} ★
+                    </span>
                     <Text textVariant="body-default-s" className="tinta">
                       {salon.valoracion.resenas} reseñas en Google
                     </Text>
@@ -159,7 +215,13 @@ export default async function SalonPage({ params }: Props) {
       </Column>
 
       {salon.servicios && (
-        <Grid maxWidth="l" paddingX="24" columns="3" gap="56" m={{ columns: 1, gap: "24" }}>
+        <Grid
+          maxWidth="l"
+          paddingX="24"
+          columns="3"
+          gap="56"
+          m={{ columns: 1, gap: "24" }}
+        >
           <Column gap="24">
             <Heading as="h2" textVariant="display-strong-s">
               Servicios
@@ -178,12 +240,22 @@ export default async function SalonPage({ params }: Props) {
             margin="0"
             padding="0"
             gap="0"
-            style={{ gridColumn: "span 2", columnGap: "var(--static-space-40)" }}
+            style={{
+              gridColumn: "span 2",
+              columnGap: "var(--static-space-40)",
+            }}
             m={{ style: { gridColumn: "auto" } }}
             s={{ columns: 1 }}
           >
             {salon.servicios.map((s) => (
-              <Row as="li" key={s} paddingY="20" borderBottom vertical="center" gap="12">
+              <Row
+                as="li"
+                key={s}
+                paddingY="20"
+                borderBottom
+                vertical="center"
+                gap="12"
+              >
                 <Text textVariant="body-default-xl">{s}</Text>
               </Row>
             ))}
@@ -192,7 +264,14 @@ export default async function SalonPage({ params }: Props) {
       )}
 
       {galeria.length > 0 && (
-        <Grid maxWidth="l" paddingX="24" columns="3" gap="16" m={{ columns: 2 }} s={{ columns: 1 }}>
+        <Grid
+          maxWidth="l"
+          paddingX="24"
+          columns="3"
+          gap="16"
+          m={{ columns: 2 }}
+          s={{ columns: 1 }}
+        >
           {galeria.map((foto) => (
             <Portada key={foto} salon={salon} foto={foto} enlarge />
           ))}
@@ -200,35 +279,73 @@ export default async function SalonPage({ params }: Props) {
       )}
 
       {encuesta && (
-        <Grid maxWidth="l" paddingX="24" columns="3" gap="56" m={{ columns: 1, gap: "32" }}>
+        <Grid
+          maxWidth="l"
+          paddingX="24"
+          columns="3"
+          gap="56"
+          m={{ columns: 1, gap: "32" }}
+        >
           <Column gap="24">
             <Heading as="h2" textVariant="display-strong-s">
               Lo que nos contaron
             </Heading>
-            <Text as="blockquote" textVariant="heading-default-l" margin="0" className="cita">
+            <Text
+              as="blockquote"
+              textVariant="heading-default-l"
+              margin="0"
+              className="cita"
+            >
               «{encuesta.exito}»
             </Text>
             <Text textVariant="body-default-s" onBackground="neutral-medium">
-              Respondió: {encuesta.cargo.toLowerCase()}. Encuesta PROART, diciembre de 2026.
+              Respondió: {encuesta.cargo.toLowerCase()}. Encuesta PROART,
+              diciembre de 2026.
             </Text>
             <SmartLink href="/encuesta" suffixIcon="arrowRight">
               Ver la encuesta completa
             </SmartLink>
           </Column>
-          <Column as="dl" margin="0" style={{ gridColumn: "span 2" }} m={{ style: { gridColumn: "auto" } }}>
+          <Column
+            as="dl"
+            margin="0"
+            style={{ gridColumn: "span 2" }}
+            m={{ style: { gridColumn: "auto" } }}
+          >
             {[
               ["Abierto", encuesta.anosTexto],
               ["Rentable", encuesta.rentableTexto],
               ["Calificación artesanal", encuesta.artesanal ? "Sí" : "No"],
               ["Por qué aquí", encuesta.motivoTexto],
-              ["Cómo llegan sus clientes", encuesta.difusion.map((d, i) => (i ? d.toLowerCase() : d)).join(" y ")],
+              [
+                "Cómo llegan sus clientes",
+                encuesta.difusion
+                  .map((d, i) => (i ? d.toLowerCase() : d))
+                  .join(" y "),
+              ],
               ["En cinco años", encuesta.planTexto],
             ].map(([k, v], i) => (
-              <Grid key={k} columns="3" gap="24" paddingY="16" borderTop={i > 0} s={{ columns: 1, gap: "4" }}>
-                <Text as="dt" textVariant="label-default-m" onBackground="neutral-medium">
+              <Grid
+                key={k}
+                columns="3"
+                gap="24"
+                paddingY="16"
+                borderTop={i > 0}
+                s={{ columns: 1, gap: "4" }}
+              >
+                <Text
+                  as="dt"
+                  textVariant="label-default-m"
+                  onBackground="neutral-medium"
+                >
                   {k}
                 </Text>
-                <Text as="dd" textVariant="body-default-l" margin="0" style={{ gridColumn: "span 2" }}>
+                <Text
+                  as="dd"
+                  textVariant="body-default-l"
+                  margin="0"
+                  style={{ gridColumn: "span 2" }}
+                >
                   {v}
                 </Text>
               </Grid>
@@ -248,20 +365,43 @@ export default async function SalonPage({ params }: Props) {
         </Column>
         <Grid columns="3" gap="24" m={{ columns: 2 }} s={{ columns: 1 }}>
           {cerca.map(({ salon: v, metros: m }) => (
-            <Card key={v.slug} href={`/salones/${v.slug}`} direction="column" radius="l" border padding="0" overflow="hidden">
-              <Portada salon={v} foto={getFotos(v.slug)[0]} encuadre={v.encuadre} sizes="(max-width: 768px) 100vw, 400px" />
+            <Card
+              key={v.slug}
+              href={`/salones/${v.slug}`}
+              direction="column"
+              radius="l"
+              border
+              padding="0"
+              overflow="hidden"
+            >
+              <Portada
+                salon={v}
+                foto={getFotos(v.slug)[0]}
+                encuadre={v.encuadre}
+                sizes="(max-width: 768px) 100vw, 400px"
+              />
               <Row padding="20" horizontal="between" vertical="center" gap="16">
                 <Column gap="4">
                   <Text textVariant="heading-strong-m">{v.nombre}</Text>
-                  <Text textVariant="body-default-s" onBackground="neutral-medium">
+                  <Text
+                    textVariant="body-default-s"
+                    onBackground="neutral-medium"
+                  >
                     {v.descripcion ?? v.calle}
                   </Text>
                 </Column>
                 <Column horizontal="end" gap="4">
-                  <Text textVariant="heading-strong-m" onBackground="brand-strong">
+                  <Text
+                    textVariant="heading-strong-m"
+                    onBackground="brand-strong"
+                  >
                     {metros(m)}
                   </Text>
-                  <Text textVariant="body-default-s" onBackground="neutral-medium" style={{ whiteSpace: "nowrap" }}>
+                  <Text
+                    textVariant="body-default-s"
+                    onBackground="neutral-medium"
+                    style={{ whiteSpace: "nowrap" }}
+                  >
                     {aPie(m)}
                   </Text>
                 </Column>
@@ -280,8 +420,18 @@ export default async function SalonPage({ params }: Props) {
         </Row>
       </Column>
 
-      <SmartLink href={`/salones/${otro.slug}`} className={`siguiente tono-${otro.fruta}`}>
-        <Row maxWidth="l" paddingX="24" paddingY="40" horizontal="between" vertical="center" gap="24">
+      <SmartLink
+        href={`/salones/${otro.slug}`}
+        className={`siguiente tono-${otro.fruta}`}
+      >
+        <Row
+          maxWidth="l"
+          paddingX="24"
+          paddingY="40"
+          horizontal="between"
+          vertical="center"
+          gap="24"
+        >
           <Column gap="8">
             <Text textVariant="label-default-m" className="tinta">
               Siguiente en la rama
