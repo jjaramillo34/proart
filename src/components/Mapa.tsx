@@ -39,7 +39,7 @@ export function Mapa({ solo, height = "32rem" }: { solo?: string; height?: `${nu
         clusterLabel={(n) => `${n} salones, acercar`}
         renderCluster={({ items, zoomIn }) => (
           <MapPin tone="brand" active={items.some((p) => p.id === activo)} onClick={zoomIn}>
-            {items.length <= 3 ? items.map((p) => p.nombre).join(" · ") : `${items.length} salones`}
+            {items.length <= 4 ? items.map((p) => p.nombre).join(" · ") : `${items.length} salones`}
           </MapPin>
         )}
         renderItem={(p) => (
