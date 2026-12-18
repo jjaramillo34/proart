@@ -143,6 +143,23 @@ h3 {
   }
 }
 
+.fotoMarco {
+  position: relative;
+  width: 100%;
+}
+.fotoCredito {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 1;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  color: #3d0f2b;
+  font-size: 0.7rem;
+  font-weight: 500;
+  pointer-events: none;
+}
 .foto img {
   object-position: var(--encuadre, center);
 }

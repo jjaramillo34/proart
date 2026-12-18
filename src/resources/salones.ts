@@ -22,6 +22,13 @@ export type Salon = {
   descripcion?: string;
   /** Qué parte de la portada se ve al recortarla (object-position de CSS). */
   encuadre?: string;
+  /** Para la portada que no es una foto de la entrada, o que no es nuestra. */
+  foto?: {
+    /** Texto alternativo; si falta, «Entrada de <nombre>». */
+    descripcion?: string;
+    /** Crédito que se muestra sobre la foto. */
+    credito?: string;
+  };
   servicios?: string[];
   telefono?: string;
   whatsapp?: string; // solo dígitos con código de país, ej. 593991234567
@@ -138,6 +145,11 @@ export const salones: Salon[] = [
     fruta: "uva",
     calle: "Luis A. Martínez",
     barrio: "Cashapamba",
+    encuadre: "50% 30%",
+    foto: {
+      descripcion:
+        "Una estilista con dos clientas de cabello largo, en el salón",
+    },
     lat: -1.2402763,
     lng: -78.6284383,
   },
@@ -167,6 +179,13 @@ export const salones: Salon[] = [
     nombre: "Luna Bloom",
     fruta: "guaytambo",
     calle: "Av. Los Guaytambos y Montalvo",
+    encuadre: "72% 50%",
+    foto: {
+      descripcion:
+        "Frente del edificio de Luna Bloom, junto a la cafetería El Espigal",
+      // Captura de Street View: Google pide que el crédito se vea.
+      credito: "Imagen: Google Street View",
+    },
     lat: -1.2379488,
     lng: -78.6336821,
   },

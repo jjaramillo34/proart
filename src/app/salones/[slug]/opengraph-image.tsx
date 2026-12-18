@@ -81,7 +81,7 @@ export default async function Image({
             style={{
               fontFamily: "Figtree",
               fontWeight: 500,
-              fontSize: 28,
+              fontSize: salon.calle.length > 26 ? 24 : 28,
               color: tinta,
               marginTop: 22,
               display: "flex",
@@ -103,7 +103,14 @@ export default async function Image({
           Salones de Ambato
         </div>
       </div>
-      <div style={{ display: "flex", flex: 1, padding: "40px 40px 40px 0" }}>
+      <div
+        style={{
+          display: "flex",
+          position: "relative",
+          flex: 1,
+          padding: "40px 40px 40px 0",
+        }}
+      >
         {foto ? (
           <img
             src={foto}
@@ -133,6 +140,25 @@ export default async function Image({
             <div style={{ display: "flex" }}>
               <FrutaArte fruta={salon.fruta} width={300} height={335} />
             </div>
+          </div>
+        )}
+        {foto && salon.foto?.credito && (
+          <div
+            style={{
+              position: "absolute",
+              right: 58,
+              bottom: 56,
+              display: "flex",
+              padding: "4px 12px",
+              borderRadius: 999,
+              background: "rgba(255,255,255,0.85)",
+              fontFamily: "Figtree",
+              fontWeight: 500,
+              fontSize: 18,
+              color: tinta,
+            }}
+          >
+            {salon.foto.credito}
           </div>
         )}
       </div>

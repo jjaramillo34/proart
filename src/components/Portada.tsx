@@ -22,17 +22,22 @@ export function Portada({
 }) {
   if (foto) {
     return (
-      <Media
-        src={foto}
-        alt={`Entrada de ${salon.nombre}`}
-        aspectRatio={aspectRatio}
-        radius="l"
-        priority={priority}
-        enlarge={enlarge}
-        sizes={sizes}
-        style={{ "--encuadre": encuadre } as React.CSSProperties}
-        className="foto"
-      />
+      <div className="fotoMarco">
+        <Media
+          src={foto}
+          alt={salon.foto?.descripcion ?? `Entrada de ${salon.nombre}`}
+          aspectRatio={aspectRatio}
+          radius="l"
+          priority={priority}
+          enlarge={enlarge}
+          sizes={sizes}
+          style={{ "--encuadre": encuadre } as React.CSSProperties}
+          className="foto"
+        />
+        {salon.foto?.credito && (
+          <span className="fotoCredito">{salon.foto.credito}</span>
+        )}
+      </div>
     );
   }
   return (
