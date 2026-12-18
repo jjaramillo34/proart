@@ -1,4 +1,12 @@
-export type Fruta = "guaytambo" | "manzana" | "berenjena" | "guaba" | "mora";
+export type Fruta =
+  | "guaytambo"
+  | "manzana"
+  | "berenjena"
+  | "guaba"
+  | "mora"
+  | "uva"
+  | "pera"
+  | "claudia";
 
 export type Salon = {
   slug: string;
@@ -87,7 +95,12 @@ export const salones: Salon[] = [
     descripcion: "Estudio de uñas",
     fruta: "berenjena",
     calle: "Av. Rodrigo Pachano 14-28 y Las Berenjenas",
-    servicios: ["Manicura", "Pedicura", "Uñas de gel permanente", "Diseño de uñas"],
+    servicios: [
+      "Manicura",
+      "Pedicura",
+      "Uñas de gel permanente",
+      "Diseño de uñas",
+    ],
     horario: { horas: "9:00–19:00", dias: "lunes a sábado, con cita" },
     telefono: "+593 99 504 9848",
     whatsapp: "593995049848",
@@ -99,7 +112,7 @@ export const salones: Salon[] = [
     slug: "magus",
     nombre: "Magus",
     descripcion: "Peluquería y maquillaje",
-    // Calle sin nombre de fruta: le toca la mora.
+    // Calle sin nombre de fruta: los cuatro de la Luis A. Martínez llevan frutas de la sierra distintas.
     fruta: "mora",
     calle: "Luis A. Martínez y Cuenca",
     barrio: "Cashapamba",
@@ -122,8 +135,8 @@ export const salones: Salon[] = [
   {
     slug: "zenda",
     nombre: "Zenda",
-    // Calle sin nombre de fruta: le toca la mora. A dos casas de Studio Gaby.
-    fruta: "mora",
+    // Calle sin nombre de fruta: los cuatro de la Luis A. Martínez llevan frutas de la sierra distintas. A dos casas de Studio Gaby.
+    fruta: "uva",
     calle: "Luis A. Martínez",
     barrio: "Cashapamba",
     lat: -1.2402763,
@@ -132,8 +145,8 @@ export const salones: Salon[] = [
   {
     slug: "studio-gaby",
     nombre: "Studio Gaby",
-    // Calle sin nombre de fruta: le toca la mora.
-    fruta: "mora",
+    // Calle sin nombre de fruta: los cuatro de la Luis A. Martínez llevan frutas de la sierra distintas.
+    fruta: "pera",
     calle: "Luis A. Martínez",
     barrio: "Cashapamba",
     lat: -1.2403119,
@@ -143,8 +156,8 @@ export const salones: Salon[] = [
     slug: "cebra",
     nombre: "Peluquería Cebra",
     descripcion: "Peluquería",
-    // Calle sin nombre de fruta: le toca la mora.
-    fruta: "mora",
+    // Calle sin nombre de fruta: los cuatro de la Luis A. Martínez llevan frutas de la sierra distintas.
+    fruta: "claudia",
     calle: "Luis A. Martínez",
     barrio: "Cashapamba",
     lat: -1.239708,

@@ -56,7 +56,11 @@ export default async function Image() {
             }}
           />
           <div style={{ display: "flex", marginTop: -26 }}>
-            <FrutaArte fruta={s.fruta} width={ancho} height={Math.round(ancho * 1.12)} />
+            <FrutaArte
+              fruta={s.fruta}
+              width={ancho}
+              height={Math.round(ancho * 1.12)}
+            />
           </div>
         </div>
       ))}

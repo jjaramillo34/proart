@@ -18,6 +18,9 @@ export const tonos: Record<Fruta, string> = {
   berenjena: "#E9C6DC",
   guaba: "#D4ECDC",
   mora: "#C9DCF0",
+  uva: "#DCD4F4",
+  pera: "#EEF0C2",
+  claudia: "#F6CEDB",
 };
 
 const fuente = (archivo: string) =>

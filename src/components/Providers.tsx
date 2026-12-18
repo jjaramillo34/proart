@@ -1,6 +1,10 @@
 "use client";
 
-import { DataThemeProvider, IconProvider, ThemeProvider } from "@once-ui-system/core";
+import {
+  DataThemeProvider,
+  IconProvider,
+  ThemeProvider,
+} from "@once-ui-system/core";
 import { LayoutProvider } from "@once-ui-system/core/next";
 import { dataStyle, style } from "@/resources/once-ui.config";
 

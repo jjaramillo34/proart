@@ -11,7 +11,11 @@ const raiz = path.join(process.cwd(), "public", "fotos");
 export function getFotos(slug: string): string[] {
   const sueltas = fs
     .readdirSync(raiz)
-    .filter((f) => esFoto.test(f) && path.parse(f).name.toLowerCase().replaceAll("_", "-") === slug)
+    .filter(
+      (f) =>
+        esFoto.test(f) &&
+        path.parse(f).name.toLowerCase().replaceAll("_", "-") === slug,
+    )
     .map((f) => `/fotos/${encodeURIComponent(f)}`);
   const dir = path.join(raiz, slug);
   const carpeta = fs.existsSync(dir)

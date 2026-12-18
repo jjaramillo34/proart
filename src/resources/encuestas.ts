@@ -3,8 +3,20 @@
  * Transcritas de las hojas escaneadas (fotos-originales/). Solo el nombre del negocio:
  * los nombres de las personas y los RUC no se publican.
  */
-export type Motivo = "Encontró el local" | "Clientes que ya tenía" | "Ubicación estratégica" | "Parqueadero" | "Zona comercial" | "Ya estaba ahí";
-export type Plan = "Otra sucursal" | "Ampliar el local" | "Más servicios" | "Franquicia" | "Más éxito" | "Sin respuesta";
+export type Motivo =
+  | "Encontró el local"
+  | "Clientes que ya tenía"
+  | "Ubicación estratégica"
+  | "Parqueadero"
+  | "Zona comercial"
+  | "Ya estaba ahí";
+export type Plan =
+  | "Otra sucursal"
+  | "Ampliar el local"
+  | "Más servicios"
+  | "Franquicia"
+  | "Más éxito"
+  | "Sin respuesta";
 export type Difusion = "Recomendaciones" | "Redes sociales" | "Publicidad";
 
 export type Encuesta = {
@@ -57,7 +69,8 @@ export const encuestas: Encuesta[] = [
     artesanal: true,
     cargo: "Empleada / administradora",
     motivo: "Ubicación estratégica",
-    motivoTexto: "Es un lugar estratégico de Ambato y las personas de este sector cuidan mucho su imagen",
+    motivoTexto:
+      "Es un lugar estratégico de Ambato y las personas de este sector cuidan mucho su imagen",
     difusion: ["Redes sociales", "Publicidad"],
     exito: "El fracaso viene de una mala práctica",
     plan: "Otra sucursal",
@@ -93,7 +106,8 @@ export const encuestas: Encuesta[] = [
     motivo: "Encontró el local",
     motivoTexto: "Fue fácil al momento de buscar local",
     difusion: ["Recomendaciones"],
-    exito: "Atención al cliente, calidad de productos, trabajo bien realizado y constancia",
+    exito:
+      "Atención al cliente, calidad de productos, trabajo bien realizado y constancia",
     plan: "Sin respuesta",
     planTexto: "Sin respuesta",
     conoceBeneficios: true,
@@ -180,7 +194,8 @@ export const encuestas: Encuesta[] = [
     motivo: "Encontró el local",
     motivoTexto: "Tuvo la oportunidad de encontrar el lugar",
     difusion: ["Recomendaciones"],
-    exito: "Ofrecer un buen trabajo y una buena preparación, siempre seguir preparándose",
+    exito:
+      "Ofrecer un buen trabajo y una buena preparación, siempre seguir preparándose",
     plan: "Otra sucursal",
     planTexto: "Con otro local y ampliar con más servicios",
     conoceBeneficios: true,
@@ -221,12 +236,15 @@ export const encuestas: Encuesta[] = [
   },
 ];
 
-export const encuestaDe = (slug: string) => encuestas.find((e) => e.salon === slug);
+export const encuestaDe = (slug: string) =>
+  encuestas.find((e) => e.salon === slug);
 
 export function contar<K extends string>(valores: K[]) {
   const m = new Map<K, number>();
   for (const v of valores) m.set(v, (m.get(v) ?? 0) + 1);
-  return [...m].map(([nombre, total]) => ({ nombre, total })).sort((a, b) => b.total - a.total);
+  return [...m]
+    .map(([nombre, total]) => ({ nombre, total }))
+    .sort((a, b) => b.total - a.total);
 }
 
 export function mediana(xs: number[]) {

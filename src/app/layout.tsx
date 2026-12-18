@@ -2,21 +2,35 @@ import "@once-ui-system/core/css/styles.css";
 import "@once-ui-system/core/css/tokens.css";
 import "./huerto.css";
 
-import { Button, Column, Row, SmartLink, Text, ThemeInit } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  Row,
+  SmartLink,
+  Text,
+  ThemeInit,
+} from "@once-ui-system/core";
 import type { Metadata } from "next";
 import { Caprasimo, Figtree } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { style } from "@/resources/once-ui.config";
 
-const heading = Caprasimo({ variable: "--font-heading", weight: "400", subsets: ["latin"] });
+const heading = Caprasimo({
+  variable: "--font-heading",
+  weight: "400",
+  subsets: ["latin"],
+});
 const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 const label = Figtree({ variable: "--font-label", subsets: ["latin"] });
 const code = Figtree({ variable: "--font-code", subsets: ["latin"] });
 
 // Dirección pública del sitio (para las tarjetas al compartir). En local, localhost.
-const sitio = process.env.VERCEL ? "https://proart-green.vercel.app" : "http://localhost:3000";
+const sitio = process.env.VERCEL
+  ? "https://proart-green.vercel.app"
+  : "http://localhost:3000";
 
-const descripcion = "Salones de belleza en Ambato, Ecuador: dónde están y cómo llegar a cada uno.";
+const descripcion =
+  "Salones de belleza en Ambato, Ecuador: dónde están y cómo llegar a cada uno.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(sitio),
@@ -37,7 +51,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <Row
       as="html"
@@ -49,9 +67,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeInit config={style} />
       </head>
       <Providers>
-        <Column as="body" background="page" fillWidth margin="0" padding="0" minHeight="100vh">
-          <Row as="header" fillWidth horizontal="center" paddingY="16" className="cabecera">
-            <Row maxWidth="l" paddingX="24" horizontal="between" vertical="center" gap="16">
+        <Column
+          as="body"
+          background="page"
+          fillWidth
+          margin="0"
+          padding="0"
+          minHeight="100vh"
+        >
+          <Row
+            as="header"
+            fillWidth
+            horizontal="center"
+            paddingY="16"
+            className="cabecera"
+          >
+            <Row
+              maxWidth="l"
+              paddingX="24"
+              horizontal="between"
+              vertical="center"
+              gap="16"
+            >
               <SmartLink href="/" className="marca">
                 Salones de Ambato
               </SmartLink>
@@ -61,7 +98,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     Salones
                   </Button>
                 </Row>
-                <Button variant="ghost" size="s" href="/encuesta" prefixIcon="barChart">
+                <Button
+                  variant="ghost"
+                  size="s"
+                  href="/encuesta"
+                  prefixIcon="barChart"
+                >
                   Encuesta
                 </Button>
                 <Button variant="ghost" size="s" href="/#mapa" prefixIcon="map">
@@ -71,7 +113,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Row>
           </Row>
           {children}
-          <Row as="footer" fillWidth horizontal="center" paddingY="40" borderTop>
+          <Row
+            as="footer"
+            fillWidth
+            horizontal="center"
+            paddingY="40"
+            borderTop
+          >
             <Row maxWidth="l" paddingX="24">
               <Text textVariant="body-default-s" onBackground="neutral-medium">
                 Ambato, Ecuador

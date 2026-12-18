@@ -1,4 +1,7 @@
-import type { OnceUIDataStyleConfig, OnceUIStyleConfig } from "@once-ui-system/core";
+import type {
+  OnceUIDataStyleConfig,
+  OnceUIStyleConfig,
+} from "@once-ui-system/core";
 
 export const style: OnceUIStyleConfig = {
   theme: "light",
@@ -22,5 +25,9 @@ export const dataStyle: OnceUIDataStyleConfig = {
   mode: "categorical",
   height: 24,
   axis: { stroke: "var(--neutral-alpha-weak)" },
-  tick: { fill: "var(--neutral-on-background-weak)", fontSize: 12, line: false },
+  tick: {
+    fill: "var(--neutral-on-background-weak)",
+    fontSize: 12,
+    line: false,
+  },
 };
