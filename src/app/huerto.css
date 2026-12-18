@@ -379,25 +379,349 @@ body:has(.ficha.tono-claudia) .cabecera {
   color: #3d0f2b;
   line-height: 1.2;
 }
-.puntos {
+
+/* ---------- Página de la encuesta ---------- */
+.banda {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+}
+.bandaContenido {
+  width: 100%;
+}
+.bandaOscura {
+  background: #3d0f2b;
+}
+.crema {
+  color: #ffe3cc;
+}
+.cremaSuave {
+  color: #f3d9cf;
+}
+
+/* Datos del inicio: una tarjeta por dato, cada una con su fruta. */
+.mosaico {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.mosaicoDato {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 9.5rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-radius: 1.25rem;
+  color: #3d0f2b;
+  box-shadow: 0 18px 40px -28px rgb(61 15 43 / 0.6);
+}
+.mosaicoFruta {
+  position: absolute;
+  right: -0.75rem;
+  bottom: -1.25rem;
+  width: 5.5rem;
+  height: auto;
+  opacity: 0.9;
+  transform: rotate(-12deg);
+}
+.mosaicoValor {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1;
+  color: #3d0f2b;
+}
+.mosaicoTexto {
+  max-width: 70%;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+@media (max-width: 900px) {
+  .mosaico {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .mosaicoDato {
+    padding: 1.25rem 1.1rem 1rem;
+  }
+  .mosaicoFruta {
+    width: 3.5rem;
+    right: -0.6rem;
+    bottom: -0.9rem;
+  }
+  .mosaicoTexto {
+    max-width: 100%;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Barras por salón: fruta, nombre, barra delgada y valor al final. */
+.barras {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.barraFila {
+  display: grid;
+  grid-template-columns: 2.25rem 11rem 1fr;
+  align-items: center;
   gap: 0.75rem;
-  max-width: 24rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.75rem;
+  color: #3d0f2b;
+  text-decoration: none;
+  transition: background 0.2s ease;
 }
-.punto {
+.barraFila:hover,
+.barraFila:focus-visible {
+  background: rgb(255 180 138 / 0.35);
+}
+.barraFila:focus-visible {
+  outline: 2px solid #6b1d4a;
+}
+.barraFruta {
+  width: 2.25rem;
+  height: auto;
+  transition: transform 0.25s ease;
+}
+.barraFila:hover .barraFruta {
+  transform: rotate(-10deg) scale(1.12);
+}
+.barraNombre {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.barraPista {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.barraMarca {
+  flex: 0 0 calc(var(--v) * (100% - 7.5rem));
+  height: 0.9rem;
+  border-radius: 0 4px 4px 0;
+  background: #c9b3c0;
+  transform-origin: left center;
+}
+.destacada .barraMarca {
+  background: #a81f33;
+}
+.barraValor {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .barraFila {
+    grid-template-columns: 1.75rem 6.5rem 1fr;
+    gap: 0.5rem;
+    padding: 0.3rem 0.25rem;
+  }
+  .barraFruta {
+    width: 1.75rem;
+  }
+  .barraNombre {
+    font-size: 0.85rem;
+    line-height: 1.15;
+  }
+  .barraValor {
+    font-size: 0.8rem;
+  }
+  .barraMarca {
+    flex-basis: calc(var(--v) * (100% - 5.5rem));
+  }
+}
+/* Las barras crecen al aparecer en pantalla, donde el navegador lo permite. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .barraMarca {
+      animation: crecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes crecer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Racimos: cada respuesta con las frutas de quienes la dieron. */
+.racimos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.racimo {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  grid-template-areas: "total nombre" "total frutas";
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.7);
+  color: #3d0f2b;
+}
+.racimoTotal {
+  grid-area: total;
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  line-height: 1;
+  text-align: center;
+  color: #3d0f2b;
+}
+.racimo.primero {
+  background: #fff;
+  box-shadow: 0 14px 30px -22px rgb(61 15 43 / 0.7);
+}
+.racimo.primero .racimoTotal {
+  color: #a81f33;
+}
+.racimoNombre {
+  grid-area: nombre;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.racimoFrutas {
+  grid-area: frutas;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  margin-top: 0.25rem;
+}
+.racimoFruta {
   display: block;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 3px solid #6b1d4a;
+  width: 2rem;
+  min-height: 24px;
+  transition: transform 0.2s ease;
 }
-.punto.lleno {
-  background: #6b1d4a;
+.racimoFruta svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.punto.mini {
-  width: 1rem;
-  border-width: 2px;
+.racimoFruta:hover,
+.racimoFruta:focus-visible {
+  transform: translateY(-3px) rotate(-8deg) scale(1.15);
+}
+
+/* Calificación artesanal: el huerto de 11 frutas. */
+.huertoFrutas {
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem 0.5rem;
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 0.7);
+}
+.huertoFruta {
+  display: block;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+.huertoFruta svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.huertoFruta.sin {
+  filter: grayscale(1);
+  opacity: 0.3;
+}
+.huertoFruta:hover,
+.huertoFruta:focus-visible {
+  transform: scale(1.12) rotate(-6deg);
+  opacity: 1;
+}
+
+/* Citas sobre la franja oscura, cada una en el color de su fruta. */
+.citas {
+  columns: 3 18rem;
+  column-gap: 1rem;
+}
+.citaTarjeta {
+  position: relative;
+  break-inside: avoid;
+  margin: 0 0 1rem;
+  padding: 1.5rem 4.25rem 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+  color: #3d0f2b;
+}
+.citaFruta {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: auto;
+}
+.citaTexto {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.citaAutor {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.citaAutor a {
+  color: #3d0f2b;
+}
+.clave {
+  padding: 0 0.08em;
+  border-radius: 0.25em;
+  background: #ffb48a;
+  color: #3d0f2b;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Tabla de respuestas */
+.tablaFruta {
+  flex: none;
+  width: 1.5rem;
+  height: auto;
+}
+.tablaFila {
+  transition: background 0.2s ease;
+}
+.tablaFila:hover {
+  background: rgb(255 180 138 / 0.18);
+}
+.chip {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3d0f2b;
+}
+.chip.si {
+  background: #d4ecdc;
+}
+.chip.no {
+  background: #f6cedb;
 }

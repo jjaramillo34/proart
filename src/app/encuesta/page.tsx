@@ -8,8 +8,22 @@ import {
 } from "@once-ui-system/core";
 import type { Metadata } from "next";
 import { compartir } from "@/lib/compartir";
-import { Barras } from "@/components/Graficos";
-import { contar, encuestas, mediana } from "@/resources/encuestas";
+import { FrutaArte } from "@/components/FrutaArte";
+import {
+  BarrasSalon,
+  Cita,
+  Huerto,
+  Racimos,
+  frutaDe,
+  hablaDeConstancia,
+} from "@/components/Encuesta";
+import {
+  contar,
+  encuestas,
+  mediana,
+  type Encuesta,
+} from "@/resources/encuestas";
+import type { Fruta } from "@/resources/salones";
 
 const descripcion =
   "Lo que respondieron 11 salones de belleza de Ambato sobre rentabilidad, clientes y planes.";
@@ -25,7 +39,17 @@ const meses = (m: number) =>
     ? "Desde el inicio"
     : m < 12
       ? `${m} meses`
-      : `${+(m / 12).toFixed(1)} años`;
+      : `${(m / 12).toLocaleString("es-EC", { maximumFractionDigits: 1 })} años`;
+const anos = (a: number) =>
+  a < 1 ? `${Math.round(a * 12)} meses` : a === 1 ? "1 año" : `${a} años`;
+
+/** Agrupa las encuestas por respuesta, de la más repetida a la menos. */
+function agrupar<K extends string>(clave: (e: Encuesta) => K[]) {
+  return contar(encuestas.flatMap(clave)).map(({ nombre }) => ({
+    nombre,
+    lista: encuestas.filter((e) => clave(e).includes(nombre)),
+  }));
+}
 
 export default function EncuestaPage() {
   const n = encuestas.length;
@@ -41,44 +65,46 @@ export default function EncuestaPage() {
   const medianaMeses = mediana(encuestas.map((e) => e.rentableMeses));
   const rentable = [...encuestas]
     .sort((a, b) => a.rentableMeses - b.rentableMeses)
-    .map((e) => ({ nombre: e.negocio, total: e.rentableMeses }));
+    .map((e) => ({
+      encuesta: e,
+      valor: e.rentableMeses,
+      texto: meses(e.rentableMeses),
+      destacada: e.rentableMeses <= medianaMeses,
+    }));
   const antiguedad = [...encuestas]
     .sort((a, b) => b.anos - a.anos)
-    .map((e) => ({ nombre: e.negocio, total: e.anos }));
-  const difusion = contar(encuestas.flatMap((e) => e.difusion));
-  const motivos = contar(encuestas.map((e) => e.motivo));
-  const planes = contar(encuestas.map((e) => e.plan));
-  const artesanal = [
-    { nombre: "Tienen calificación", total: artesanos },
-    { nombre: "No la tienen", total: n - artesanos },
-  ];
+    .map((e) => ({ encuesta: e, valor: e.anos, texto: anos(e.anos) }));
+  const difusion = agrupar((e) => e.difusion);
+  const motivos = agrupar((e) => [e.motivo]);
+  const planes = agrupar((e) => [e.plan]);
   const noConocen = encuestas.filter((e) => !e.conoceBeneficios).length;
+  const constancia = encuestas.filter((e) => hablaDeConstancia(e.exito)).length;
+  const sinCalificacion = encuestas.filter((e) => !e.artesanal);
 
-  const datos = [
-    { valor: String(n), texto: "salones respondieron" },
+  const datos: { valor: string; texto: string; fruta: Fruta }[] = [
+    { valor: String(n), texto: "salones respondieron", fruta: "guaba" },
     {
       valor: medianaMeses < 12 ? `${medianaMeses} meses` : meses(medianaMeses),
       texto: "tardó la mitad en ser rentable",
+      fruta: "uva",
     },
-    { valor: `${artesanos} de ${n}`, texto: "tienen calificación artesanal" },
-    { valor: `${crecer} de ${n}`, texto: "planean crecer" },
+    {
+      valor: `${artesanos} de ${n}`,
+      texto: "tienen calificación artesanal",
+      fruta: "claudia",
+    },
+    { valor: `${crecer} de ${n}`, texto: "planean crecer", fruta: "pera" },
   ];
 
   return (
-    <Column
-      as="main"
-      fillWidth
-      horizontal="center"
-      gap="104"
-      paddingBottom="104"
-    >
+    <Column as="main" fillWidth horizontal="center">
       <Column fillWidth horizontal="center" className="huerto">
         <Column
           maxWidth="l"
           paddingX="24"
           paddingTop="40"
-          paddingBottom="64"
-          gap="40"
+          paddingBottom="80"
+          gap="48"
         >
           <Column gap="20">
             <Text textVariant="label-default-m" className="tinta fichaTipo">
@@ -95,134 +121,99 @@ export default function EncuestaPage() {
               </Text>
             </Column>
           </Column>
-          <Grid columns="4" gap="32" m={{ columns: 2 }} className="fichaDatos">
+          <ul className="mosaico">
             {datos.map((d) => (
-              <Column key={d.texto} gap="8">
-                <span className="fichaDato encuestaDato">{d.valor}</span>
-                <Text textVariant="body-default-m" className="tinta">
-                  {d.texto}
-                </Text>
-              </Column>
+              <li key={d.texto} className={`mosaicoDato tono-${d.fruta}`}>
+                <FrutaArte fruta={d.fruta} className="mosaicoFruta" />
+                <span className="mosaicoValor">{d.valor}</span>
+                <span className="mosaicoTexto">{d.texto}</span>
+              </li>
             ))}
-          </Grid>
+          </ul>
         </Column>
       </Column>
 
       <Seccion
         titulo="¿Cuándo empezaron a ganar?"
-        texto={`La mitad fue rentable en ${medianaMeses} meses o menos. Dos lo fueron desde el primer día; Antonio Blanco tardó unos cinco años.`}
+        texto={`La mitad fue rentable en ${medianaMeses} meses o menos (en rojo). Dos lo fueron desde el primer día; Antonio Blanco tardó unos cinco años.`}
       >
-        <Barras
-          filas={rentable}
-          etiqueta="Meses hasta ser rentable"
-          horizontal
-          alto="30rem"
-          formato="meses"
-        />
+        <BarrasSalon filas={rentable} etiqueta="Tiempo hasta ser rentable" />
       </Seccion>
 
-      <Grid maxWidth="l" paddingX="24" columns="2" gap="56" s={{ columns: 1 }}>
-        <Bloque
-          titulo="Cómo los encuentra la gente"
-          texto="Las recomendaciones y las redes sociales empatan. Solo dos pagan publicidad o volantes."
-        >
-          <Barras
-            filas={difusion}
-            etiqueta="Negocios que lo mencionan"
-            horizontal
-            alto="12rem"
-          />
-        </Bloque>
-        <Bloque
-          titulo="Calificación artesanal"
-          texto={`La valoran por los beneficios tributarios. ${noConocen} de ${n} dicen no conocer esos beneficios.`}
-        >
-          <Column gap="24" paddingY="16">
-            <ul
-              className="puntos"
-              aria-label={`${artesanos} de ${n} tienen calificación artesanal`}
-            >
-              {[...encuestas]
-                .sort((a, b) => Number(b.artesanal) - Number(a.artesanal))
-                .map((e) => (
-                  <li
-                    key={e.negocio}
-                    className={e.artesanal ? "punto lleno" : "punto"}
-                    title={e.negocio}
-                  />
-                ))}
-            </ul>
-            <Row gap="24" wrap>
-              {artesanal.map((a, i) => (
-                <Row key={a.nombre} gap="8" vertical="center">
-                  <span
-                    className={i === 0 ? "punto lleno mini" : "punto mini"}
-                  />
-                  <Text textVariant="body-default-m">
-                    {a.nombre}: <strong>{a.total}</strong>
-                  </Text>
-                </Row>
-              ))}
-            </Row>
-          </Column>
-        </Bloque>
-        <Bloque
-          titulo="Por qué eligieron el lugar"
-          texto="La mayoría no buscó una zona: encontró un local libre y se quedó."
-        >
-          <Barras filas={motivos} etiqueta="Negocios" horizontal alto="18rem" />
-        </Bloque>
-        <Bloque
-          titulo="Dentro de cinco años"
-          texto="Abrir otra sucursal es el plan más repetido."
-        >
-          <Barras filas={planes} etiqueta="Negocios" horizontal alto="18rem" />
-        </Bloque>
-      </Grid>
+      <Banda tono="uva">
+        <Grid columns="2" gap="64" s={{ columns: 1 }}>
+          <Bloque
+            titulo="Cómo los encuentra la gente"
+            texto="Las recomendaciones y las redes sociales empatan. Solo dos pagan publicidad o volantes. Varios nombraron más de una."
+          >
+            <Racimos grupos={difusion} etiqueta="Cómo llegan los clientes" />
+          </Bloque>
+          <Bloque
+            titulo="Calificación artesanal"
+            texto={`${artesanos} de ${n} la tienen y la valoran por los beneficios tributarios. ${noConocen} de ${n} dicen no conocer esos beneficios.`}
+          >
+            <Column gap="20">
+              <Huerto encuestas={encuestas} />
+              <Text textVariant="body-default-m" className="tinta">
+                <strong>En color:</strong> tienen calificación ({artesanos}).{" "}
+                <strong>Apagadas:</strong>{" "}
+                {sinCalificacion
+                  .map((e) => e.negocio)
+                  .join(", ")
+                  .replace(/, ([^,]*)$/, " y $1")}
+                .
+              </Text>
+            </Column>
+          </Bloque>
+        </Grid>
+      </Banda>
+
+      <Banda tono="guaba">
+        <Grid columns="2" gap="64" s={{ columns: 1 }}>
+          <Bloque
+            titulo="Por qué eligieron el lugar"
+            texto="La mayoría no buscó una zona: encontró un local libre y se quedó."
+          >
+            <Racimos grupos={motivos} etiqueta="Motivo para elegir el lugar" />
+          </Bloque>
+          <Bloque
+            titulo="Dentro de cinco años"
+            texto={`${crecer} de ${n} quieren crecer. Abrir otra sucursal es el plan más repetido.`}
+          >
+            <Racimos grupos={planes} etiqueta="Planes a cinco años" />
+          </Bloque>
+        </Grid>
+      </Banda>
 
       <Seccion
         titulo="¿Cuánto llevan abiertos?"
         texto="Desde 40 años hasta seis meses en su local actual."
       >
-        <Barras
-          filas={antiguedad}
-          etiqueta="Años"
-          horizontal
-          alto="30rem"
-          formato="anos"
-        />
+        <BarrasSalon filas={antiguedad} etiqueta="Años abiertos" />
       </Seccion>
 
-      <Seccion
-        titulo="La clave del éxito, en sus palabras"
-        texto="Respuestas a «¿en qué se basa el éxito o fracaso de un negocio como el suyo?»"
-      >
-        <Grid columns="3" gap="16" m={{ columns: 2 }} s={{ columns: 1 }}>
-          {encuestas.map((e) => (
-            <Column
-              key={e.negocio}
-              as="figure"
-              margin="0"
-              padding="24"
-              gap="16"
-              background="surface"
-              border
-              radius="l"
-            >
-              <Text as="blockquote" textVariant="body-default-l" margin="0">
-                «{e.exito}»
-              </Text>
-              <Text
-                as="figcaption"
-                textVariant="label-default-s"
-                onBackground="brand-medium"
-              >
-                {e.negocio}
-              </Text>
-            </Column>
-          ))}
-        </Grid>
-      </Seccion>
+      <section className="banda bandaOscura">
+        <Column maxWidth="l" paddingX="24" gap="40" className="bandaContenido">
+          <Column gap="12" maxWidth="44rem">
+            <Heading as="h2" textVariant="display-strong-s" className="crema">
+              La clave del éxito, en sus palabras
+            </Heading>
+            <Text textVariant="body-default-l" className="cremaSuave">
+              Respuestas a «¿en qué se basa el éxito o fracaso de un negocio
+              como el suyo?».{" "}
+              <mark className="clave">
+                {constancia} de {n}
+              </mark>{" "}
+              hablan de constancia o perseverancia.
+            </Text>
+          </Column>
+          <div className="citas">
+            {encuestas.map((e) => (
+              <Cita key={e.negocio} encuesta={e} />
+            ))}
+          </div>
+        </Column>
+      </section>
 
       <Seccion
         titulo="Las 11 respuestas"
@@ -259,21 +250,27 @@ export default function EncuestaPage() {
               paddingY="16"
               borderTop={i > 0}
               s={{ columns: 1, gap: "4" }}
+              className="tablaFila"
             >
-              <Text textVariant="heading-strong-s">
-                {e.salon ? (
-                  <SmartLink href={`/salones/${e.salon}`}>
-                    {e.negocio}
-                  </SmartLink>
-                ) : (
-                  e.negocio
-                )}
-              </Text>
+              <Row gap="8" vertical="center">
+                <FrutaArte fruta={frutaDe(e)} className="tablaFruta" />
+                <Text textVariant="heading-strong-s">
+                  {e.salon ? (
+                    <SmartLink href={`/salones/${e.salon}`}>
+                      {e.negocio}
+                    </SmartLink>
+                  ) : (
+                    e.negocio
+                  )}
+                </Text>
+              </Row>
               <Text textVariant="body-default-s">{e.anosTexto}</Text>
               <Text textVariant="body-default-s">{e.rentableTexto}</Text>
-              <Text textVariant="body-default-s">
-                {e.artesanal ? "Sí" : "No"}
-              </Text>
+              <Row>
+                <span className={e.artesanal ? "chip si" : "chip no"}>
+                  {e.artesanal ? "Sí" : "No"}
+                </span>
+              </Row>
               <Text textVariant="body-default-s">{e.planTexto}</Text>
             </Grid>
           ))}
@@ -289,6 +286,17 @@ export default function EncuestaPage() {
   );
 }
 
+/** Franja de color a todo lo ancho, con el contenido centrado. */
+function Banda({ tono, children }: { tono: Fruta; children: React.ReactNode }) {
+  return (
+    <section className={`banda tono-${tono}`}>
+      <Column maxWidth="l" paddingX="24" className="bandaContenido">
+        {children}
+      </Column>
+    </section>
+  );
+}
+
 function Seccion({
   titulo,
   texto,
@@ -299,17 +307,19 @@ function Seccion({
   children: React.ReactNode;
 }) {
   return (
-    <Column maxWidth="l" paddingX="24" gap="32">
-      <Column gap="12" maxWidth="44rem">
-        <Heading as="h2" textVariant="display-strong-s">
-          {titulo}
-        </Heading>
-        <Text textVariant="body-default-l" onBackground="neutral-medium">
-          {texto}
-        </Text>
+    <section className="banda">
+      <Column maxWidth="l" paddingX="24" gap="32" className="bandaContenido">
+        <Column gap="12" maxWidth="44rem">
+          <Heading as="h2" textVariant="display-strong-s">
+            {titulo}
+          </Heading>
+          <Text textVariant="body-default-l" onBackground="neutral-medium">
+            {texto}
+          </Text>
+        </Column>
+        {children}
       </Column>
-      {children}
-    </Column>
+    </section>
   );
 }
 
@@ -325,10 +335,10 @@ function Bloque({
   return (
     <Column gap="24">
       <Column gap="8">
-        <Heading as="h2" textVariant="display-strong-xs">
+        <Heading as="h2" textVariant="display-strong-xs" className="tinta">
           {titulo}
         </Heading>
-        <Text textVariant="body-default-m" onBackground="neutral-medium">
+        <Text textVariant="body-default-m" className="tinta">
           {texto}
         </Text>
       </Column>
