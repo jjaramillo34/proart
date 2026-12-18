@@ -8,6 +8,8 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default async function Image() {
+  // Las frutas caben entre x=630 y x=1190, sea cual sea el número de salones.
+  const paso = Math.min(108, 460 / Math.max(1, salones.length - 1));
   return tarjeta(
     <div
       style={{
@@ -37,7 +39,7 @@ export default async function Image() {
           style={{
             position: "absolute",
             top: 58,
-            left: 640 + i * 108,
+            left: 630 + i * paso,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",

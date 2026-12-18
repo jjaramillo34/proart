@@ -119,4 +119,14 @@ export const salones: Salon[] = [
     lat: -1.239256,
     lng: -78.629126,
   },
+  {
+    slug: "zenda",
+    nombre: "Zenda",
+    // Calle sin nombre de fruta: le toca la mora, como a Magus.
+    fruta: "mora",
+    calle: "Luis A. Martínez 423",
+    barrio: "Cashapamba",
+    lat: -1.2399624,
+    lng: -78.6283996,
+  },
 ];
