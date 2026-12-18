@@ -1,5 +1,6 @@
 import { Button, Card, Column, Feedback, Grid, Heading, Row, SmartLink, Text } from "@once-ui-system/core";
 import type { Metadata } from "next";
+import { compartir } from "@/lib/compartir";
 import { notFound } from "next/navigation";
 import { FrutaArte } from "@/components/FrutaArte";
 import { Mapa } from "@/components/Mapa";
@@ -18,11 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const salon = getSalon((await params).slug);
   if (!salon) return {};
   const tipo = salon.descripcion ?? "Salón de belleza";
-  const foto = getFotos(salon.slug)[0];
+  const descripcion = `${tipo} en ${salon.calle}, ${salon.barrio ?? "Ficoa"}, Ambato. Ubicación, fotos y cómo llegar.`;
   return {
     title: salon.nombre,
-    description: `${tipo} en ${salon.calle}, ${salon.barrio ?? "Ficoa"}, Ambato. Ubicación, fotos y cómo llegar.`,
-    openGraph: foto ? { images: [foto] } : undefined,
+    description: descripcion,
+    ...compartir(`${salon.nombre} · Salones de Ambato`, descripcion, `/salones/${salon.slug}`),
   };
 }
 

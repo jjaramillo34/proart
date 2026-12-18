@@ -13,9 +13,30 @@ const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 const label = Figtree({ variable: "--font-label", subsets: ["latin"] });
 const code = Figtree({ variable: "--font-code", subsets: ["latin"] });
 
+// Dirección pública del sitio: Vercel la da en producción; en local, localhost.
+const sitio = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
+const descripcion = "Salones de belleza en Ambato, Ecuador: dónde están y cómo llegar a cada uno.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(sitio),
   title: { default: "Salones de Ambato", template: "%s | Salones de Ambato" },
-  description: "Salones de belleza en Ambato, Ecuador: dónde están y cómo llegar a cada uno.",
+  description: descripcion,
+  openGraph: {
+    type: "website",
+    locale: "es_EC",
+    siteName: "Salones de Ambato",
+    title: "Salones de Ambato",
+    description: descripcion,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Salones de Ambato",
+    description: descripcion,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

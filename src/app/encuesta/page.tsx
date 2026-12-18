@@ -1,11 +1,15 @@
 import { Column, Grid, Heading, Row, SmartLink, Text } from "@once-ui-system/core";
 import type { Metadata } from "next";
+import { compartir } from "@/lib/compartir";
 import { Barras } from "@/components/Graficos";
 import { contar, encuestas, mediana } from "@/resources/encuestas";
 
+const descripcion = "Lo que respondieron 11 salones de belleza de Ambato sobre rentabilidad, clientes y planes.";
+
 export const metadata: Metadata = {
   title: "Encuesta",
-  description: "Lo que respondieron 11 salones de belleza de Ambato sobre rentabilidad, clientes y planes.",
+  description: descripcion,
+  ...compartir("Encuesta PROART · Salones de Ambato", descripcion, "/encuesta"),
 };
 
 const meses = (m: number) => (m === 0 ? "Desde el inicio" : m < 12 ? `${m} meses` : `${+(m / 12).toFixed(1)} años`);

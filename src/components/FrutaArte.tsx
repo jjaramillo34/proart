@@ -40,9 +40,20 @@ const arte: Record<Fruta, React.ReactNode> = {
   ),
 };
 
-export function FrutaArte({ fruta, className }: { fruta: Fruta; className?: string }) {
+export function FrutaArte({
+  fruta,
+  className,
+  width,
+  height,
+}: {
+  fruta: Fruta;
+  className?: string;
+  /** Solo para las imágenes de vista previa (next/og necesita tamaño fijo). */
+  width?: number;
+  height?: number;
+}) {
   return (
-    <svg viewBox="0 0 120 134" className={className} aria-hidden="true">
+    <svg viewBox="0 0 120 134" className={className} width={width} height={height} aria-hidden="true">
       <path d="M60 0v30" stroke="#5B3A29" strokeWidth="5" strokeLinecap="round" />
       {arte[fruta]}
       {hoja}
