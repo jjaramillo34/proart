@@ -1,4 +1,4 @@
-export type Fruta = "guaytambo" | "manzana" | "berenjena" | "mora";
+export type Fruta = "guaytambo" | "manzana" | "berenjena" | "guaba" | "mora";
 
 export type Salon = {
   slug: string;
@@ -157,5 +157,14 @@ export const salones: Salon[] = [
     calle: "Av. Los Guaytambos y Montalvo",
     lat: -1.2379488,
     lng: -78.6336821,
+  },
+  {
+    slug: "trucco",
+    nombre: "Trucco",
+    descripcion: "Salón de belleza",
+    fruta: "guaba",
+    calle: "Las Guabas",
+    lat: -1.2404062,
+    lng: -78.6360486,
   },
 ];

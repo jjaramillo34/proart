@@ -27,6 +27,15 @@ const arte: Record<Fruta, React.ReactNode> = {
       <path d="M60 18c14 0 25 8 27 24-9-1-12 2-16 8-4-5-7-7-11-7s-7 2-11 7c-4-6-7-9-16-8 2-16 13-24 27-24Z" fill="#4F8A3A" />
     </>
   ),
+  // Vaina de guaba: larga, curva y con los bultos de sus semillas.
+  guaba: (
+    <>
+      <path d="M58 28c20 0 30 22 28 52-2 26-14 46-28 50-9 2-13-6-9-16 7-18 9-44 1-66-3-10-1-20 8-20Z" fill="#7DAA45" />
+      <path d="M86 80c-2 26-14 46-28 50 14-14 22-40 20-70 0-14-4-24-10-30 12 6 20 26 18 50Z" fill="#5E8A32" />
+      <path d="M55 52c8 2 16 1 23-3M55 72c8 2 16 1 23-3M53 92c7 2 15 1 21-3M50 111c6 2 12 1 17-3" stroke="#5E8A32" strokeWidth="3" strokeLinecap="round" fill="none" />
+      <ellipse cx="58" cy="60" rx="4" ry="14" fill="#B5D67F" />
+    </>
+  ),
   mora: (
     <>
       <path d="M60 130C36 122 18 96 20 66c2-22 20-34 40-34s38 12 40 34c2 30-16 56-40 64Z" fill="#4B1238" />

@@ -80,6 +80,7 @@ h1, h2, h3 { font-synthesis: none; }
 .portada-guaytambo { background: #ffd9b8; }
 .portada-manzana { background: #cfe3a8; }
 .portada-berenjena { background: #e9c6dc; }
+.portada-guaba { background: #d4ecdc; }
 .portada-mora { background: #c9dcf0; }
 
 @media (max-width: 960px) {
@@ -100,6 +101,7 @@ h1, h2, h3 { font-synthesis: none; }
 .tono-guaytambo { background: #ffb48a; }
 .tono-manzana { background: #cfe3a8; }
 .tono-berenjena { background: #e9c6dc; }
+.tono-guaba { background: #d4ecdc; }
 .tono-mora { background: #c9dcf0; }
 .tinta { color: #3d0f2b; }
 .ficha { position: relative; }
@@ -142,6 +144,7 @@ h1, h2, h3 { font-synthesis: none; }
 /* La barra superior toma el color de la fruta del salón abierto. */
 body:has(.ficha.tono-manzana) .cabecera { background: #cfe3a8; }
 body:has(.ficha.tono-berenjena) .cabecera { background: #e9c6dc; }
+body:has(.ficha.tono-guaba) .cabecera { background: #d4ecdc; }
 body:has(.ficha.tono-mora) .cabecera { background: #c9dcf0; }
 @media (prefers-reduced-motion: reduce) { .fichaFruta { animation: none; } }
 .encuestaDato { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }

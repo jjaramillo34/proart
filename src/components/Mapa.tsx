@@ -34,8 +34,8 @@ export function Mapa({ solo, height = "32rem" }: { solo?: string; height?: `${nu
       <MapMarkers
         items={puntos}
         activeId={activo}
-        // Salones casi en el mismo punto (Zenda y Studio Gaby están a 7 m) se juntan en un pin con sus nombres.
-        cluster={{ radius: solo ? 30 : 45, maxZoom: 18 }}
+        // Salones muy cercanos (Zenda y Studio Gaby a 7 m, Trucco y Antonio Blanco a 20 m) se juntan en un pin con sus nombres.
+        cluster={{ radius: solo ? 60 : 45, maxZoom: 18 }}
         clusterLabel={(n) => `${n} salones, acercar`}
         renderCluster={({ items, zoomIn }) => (
           <MapPin tone="brand" active={items.some((p) => p.id === activo)} onClick={zoomIn}>
