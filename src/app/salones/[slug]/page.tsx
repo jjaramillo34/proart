@@ -369,6 +369,7 @@ export default async function SalonPage({ params }: Props) {
               key={v.slug}
               href={`/salones/${v.slug}`}
               direction="column"
+              fillWidth
               radius="l"
               border
               padding="0"

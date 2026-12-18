@@ -150,4 +150,12 @@ export const salones: Salon[] = [
     lat: -1.239708,
     lng: -78.628837,
   },
+  {
+    slug: "luna-bloom",
+    nombre: "Luna Bloom",
+    fruta: "guaytambo",
+    calle: "Av. Los Guaytambos y Montalvo",
+    lat: -1.2379488,
+    lng: -78.6336821,
+  },
 ];

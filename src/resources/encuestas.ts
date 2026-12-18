@@ -202,6 +202,7 @@ export const encuestas: Encuesta[] = [
   },
   {
     negocio: "Luna Bloom",
+    salon: "luna-bloom",
     anos: 0.5,
     anosTexto: "6 meses en este local",
     rentableMeses: 3,
