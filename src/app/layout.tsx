@@ -13,10 +13,8 @@ const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 const label = Figtree({ variable: "--font-label", subsets: ["latin"] });
 const code = Figtree({ variable: "--font-code", subsets: ["latin"] });
 
-// Dirección pública del sitio: Vercel la da en producción; en local, localhost.
-const sitio = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+// Dirección pública del sitio (para las tarjetas al compartir). En local, localhost.
+const sitio = process.env.VERCEL ? "https://proart-green.vercel.app" : "http://localhost:3000";
 
 const descripcion = "Salones de belleza en Ambato, Ecuador: dónde están y cómo llegar a cada uno.";
 
