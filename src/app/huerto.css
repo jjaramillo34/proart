@@ -1,0 +1,145 @@
+/* Ilustración del huerto: lo único fuera del sistema de Once UI. */
+html { scroll-behavior: smooth; }
+/* Caprasimo solo tiene un peso: evita la negrita simulada. */
+h1, h2, h3 { font-synthesis: none; }
+.ancla { scroll-margin-top: 2rem; }
+.cabecera { background: #ffb48a; }
+.marca { font-family: var(--font-heading); font-size: 1.35rem; color: #3d0f2b; }
+
+.huerto { background: #ffb48a; }
+.tintaHuerto { color: #3d0f2b; }
+.titular {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 7.4vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: #3d0f2b;
+  text-wrap: balance;
+}
+.titular em { display: block; font-style: normal; color: #a81f33; }
+
+.rama { position: relative; width: 100%; padding-bottom: 4rem; }
+.ramaMadera { position: relative; z-index: 1; pointer-events: none; display: block; width: 100%; height: 72px; }
+.ramaFrutas {
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  max-width: 76rem;
+  margin: -46px auto 0;
+  padding: 0 1rem;
+}
+.ramaItem { flex: 1; display: flex; justify-content: center; }
+.ramaLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  transform-origin: top center;
+  animation: mecer 6s ease-in-out infinite alternate;
+}
+.ramaItem:nth-child(2n) .ramaLink { animation-duration: 7.5s; animation-delay: -3s; }
+.ramaItem:nth-child(3n) .ramaLink { animation-duration: 5.2s; animation-delay: -1.5s; }
+.ramaHilo { width: clamp(4px, 0.54vw, 7px); height: 40px; border-radius: 3px; background: #5b3a29; margin-bottom: -4px; }
+.ramaItem:nth-child(2n) .ramaHilo { height: 100px; }
+.ramaItem:nth-child(3n) .ramaHilo { height: 64px; }
+.ramaFruta { width: clamp(6rem, 13vw, 11rem); height: auto; transition: transform 0.25s ease; }
+.ramaLink:hover .ramaFruta { transform: scale(1.06); }
+.ramaEtiqueta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #3d0f2b;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+.ramaEtiqueta strong { font-family: var(--font-heading); font-weight: 400; font-size: 1.2rem; }
+.ramaLink:focus-visible { outline: 3px solid #6b1d4a; outline-offset: 6px; border-radius: 1rem; }
+@keyframes mecer { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+.foto img { object-position: var(--encuadre, center); }
+.portadaLink { display: block; width: 100%; }
+.portada {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+}
+.portadaFruta { height: 62%; width: auto; }
+.portada-guaytambo { background: #ffd9b8; }
+.portada-manzana { background: #cfe3a8; }
+.portada-berenjena { background: #e9c6dc; }
+.portada-mora { background: #c9dcf0; }
+
+@media (max-width: 640px) {
+  .ramaFrutas { display: grid; grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
+  .ramaItem:nth-child(n + 3) .ramaHilo { height: 0; }
+  .ramaFruta { width: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ramaLink { animation: none; }
+}
+
+/* Página de cada salón */
+.tono-guaytambo { background: #ffb48a; }
+.tono-manzana { background: #cfe3a8; }
+.tono-berenjena { background: #e9c6dc; }
+.tono-mora { background: #c9dcf0; }
+.tinta { color: #3d0f2b; }
+.ficha { position: relative; }
+.fichaTipo { text-transform: uppercase; letter-spacing: 0.08em; }
+.fichaNombre {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 8vw, 6.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: #3d0f2b;
+  text-wrap: balance;
+}
+.fichaDatos { padding-top: 1.5rem; border-top: 1px solid rgb(61 15 43 / 0.18); }
+.fichaDato { font-family: var(--font-heading); font-size: 2rem; line-height: 1; color: #a81f33; }
+.fichaFoto { position: relative; }
+.fichaFoto img { box-shadow: 0 24px 60px -24px rgb(61 15 43 / 0.45); }
+.fichaFruta {
+  position: absolute;
+  z-index: 2;
+  top: -6px;
+  right: 1.5rem;
+  width: clamp(4.5rem, 8vw, 7rem);
+  height: auto;
+  transform-origin: top center;
+  animation: mecer 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.siguiente { display: flex; justify-content: center; width: 100%; text-decoration: none; }
+.siguienteNombre {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+  color: #3d0f2b;
+}
+.siguienteFruta { width: clamp(4rem, 9vw, 7rem); height: auto; transition: transform 0.3s ease; }
+.siguiente:hover .siguienteFruta { transform: rotate(-8deg) scale(1.06); }
+@media (min-width: 769px) { .fichaFruta { right: calc(50% + 3rem); } }
+/* La barra superior toma el color de la fruta del salón abierto. */
+body:has(.ficha.tono-manzana) .cabecera { background: #cfe3a8; }
+body:has(.ficha.tono-berenjena) .cabecera { background: #e9c6dc; }
+body:has(.ficha.tono-mora) .cabecera { background: #c9dcf0; }
+@media (prefers-reduced-motion: reduce) { .fichaFruta { animation: none; } }
+.encuestaDato { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+.cita { font-family: var(--font-heading); color: #3d0f2b; line-height: 1.2; }
+.puntos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; max-width: 24rem; }
+.punto { display: block; aspect-ratio: 1; border-radius: 50%; border: 3px solid #6b1d4a; }
+.punto.lleno { background: #6b1d4a; }
+.punto.mini { width: 1rem; border-width: 2px; }

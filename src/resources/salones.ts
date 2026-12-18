@@ -1,0 +1,122 @@
+export type Fruta = "guaytambo" | "manzana" | "berenjena" | "mora";
+
+export type Salon = {
+  slug: string;
+  nombre: string;
+  /** Fruta que lo representa: sale del nombre de su calle. */
+  fruta: Fruta;
+  calle: string;
+  /** Barrio; si falta, Ficoa. */
+  barrio?: string;
+  lat: number;
+  lng: number;
+  /** Campos opcionales: si faltan, la página simplemente no los muestra. */
+  descripcion?: string;
+  /** Qué parte de la portada se ve al recortarla (object-position de CSS). */
+  encuadre?: string;
+  servicios?: string[];
+  telefono?: string;
+  whatsapp?: string; // solo dígitos con código de país, ej. 593991234567
+  instagram?: string; // usuario sin @
+  horario?: { horas: string; dias: string };
+  /** Valoración en Google Maps. */
+  valoracion?: { nota: number; resenas: number };
+  /** true = datos de un directorio de internet, sin confirmar con el local. */
+  porConfirmar?: boolean;
+};
+
+/**
+ * Para añadir un salón: copia un bloque, cambia los datos y crea la carpeta
+ * public/fotos/<slug>/ con sus fotos. Todo lo demás se actualiza solo.
+ */
+export const salones: Salon[] = [
+  {
+    slug: "amelia",
+    nombre: "Amelia",
+    descripcion: "Peluquería unisex",
+    fruta: "guaytambo",
+    calle: "Av. Los Guaytambos",
+    servicios: [
+      "Cortes para damas, caballeros y niños",
+      "Asesoría de imagen",
+      "Pedicura tradicional y semipermanente",
+      "Estética de uñas",
+      "Cejas y pestañas",
+      "Quiropodia y reflexología podal",
+    ],
+    telefono: "+593 98 782 3271",
+    whatsapp: "593987823271",
+    lat: -1.240836,
+    lng: -78.635651,
+  },
+  {
+    slug: "nicols",
+    nombre: "Nicol's",
+    encuadre: "0% 50%",
+    fruta: "guaytambo",
+    calle: "Av. Los Guaytambos",
+    lat: -1.241153,
+    lng: -78.635857,
+  },
+  {
+    slug: "antonio-blanco",
+    nombre: "Antonio Blanco",
+    descripcion: "Peluquería",
+    encuadre: "50% 55%",
+    fruta: "manzana",
+    calle: "Av. Los Guaytambos, junto a Las Manzanas",
+    lat: -1.240453,
+    lng: -78.635834,
+    servicios: [
+      "Cortes para damas, caballeros y niños",
+      "Cepillados y ondulados",
+      "Tintes y mechas",
+      "Alisado permanente con bótox capilar",
+      "Manicura, pedicura y diseño de uñas",
+      "Masajes de manos",
+      "Depilación con hilo",
+    ],
+    telefono: "+593 3 242 3231",
+    whatsapp: "593984187090",
+    valoracion: { nota: 4.8, resenas: 72 },
+  },
+  {
+    slug: "eve-linda",
+    nombre: "Eve Linda",
+    encuadre: "0% 50%",
+    descripcion: "Estudio de uñas",
+    fruta: "berenjena",
+    calle: "Av. Rodrigo Pachano 14-28 y Las Berenjenas",
+    servicios: ["Manicura", "Pedicura", "Uñas de gel permanente", "Diseño de uñas"],
+    horario: { horas: "9:00–19:00", dias: "lunes a sábado, con cita" },
+    telefono: "+593 99 504 9848",
+    whatsapp: "593995049848",
+    instagram: "evelindanailstudio",
+    lat: -1.234687,
+    lng: -78.632591,
+  },
+  {
+    slug: "magus",
+    nombre: "Magus",
+    descripcion: "Peluquería y maquillaje",
+    // Calle sin nombre de fruta: le toca la mora.
+    fruta: "mora",
+    calle: "Luis A. Martínez y Cuenca",
+    barrio: "Cashapamba",
+    servicios: [
+      "Cortes con estilo",
+      "Peinados",
+      "Ondas permanentes",
+      "Tintes, mechas y balayage",
+      "Keratina",
+      "Maquillaje",
+      "Depilación",
+      "Manicura y pedicura",
+    ],
+    telefono: "+593 99 277 4744",
+    whatsapp: "593992774744",
+    porConfirmar: true,
+    lat: -1.239256,
+    lng: -78.629126,
+  },
+];
