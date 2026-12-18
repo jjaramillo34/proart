@@ -89,7 +89,7 @@ export default function Inicio() {
           </Heading>
           <Text textVariant="body-default-l" onBackground="neutral-medium">
             Amelia, Nicol&apos;s y Antonio Blanco están a pasos uno del otro. Eve Linda queda más al norte,
-            en Las Berenjenas, y Magus, Zenda y Studio Gaby están al otro lado, hacia el centro, en la Luis A. Martínez.
+            en Las Berenjenas, y Magus, Zenda, Studio Gaby y Peluquería Cebra están al otro lado, hacia el centro, en la Luis A. Martínez.
           </Text>
         </Column>
         <Mapa />

@@ -32,6 +32,7 @@ export type Encuesta = {
 export const encuestas: Encuesta[] = [
   {
     negocio: "Peluquería Cebra",
+    salon: "cebra",
     anos: 40,
     anosTexto: "40 años",
     rentableMeses: 0,

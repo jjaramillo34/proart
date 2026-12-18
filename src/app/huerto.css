@@ -30,11 +30,13 @@ h1, h2, h3 { font-synthesis: none; }
   margin: -46px auto 0;
   padding: 0 1rem;
 }
-.ramaItem { flex: 1; display: flex; justify-content: center; }
+/* Las frutas se reparten el ancho, sean cuantas sean. */
+.ramaItem { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
 .ramaLink {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   text-decoration: none;
   transform-origin: top center;
   animation: mecer 6s ease-in-out infinite alternate;
@@ -44,14 +46,15 @@ h1, h2, h3 { font-synthesis: none; }
 .ramaHilo { width: clamp(4px, 0.54vw, 7px); height: 40px; border-radius: 3px; background: #5b3a29; margin-bottom: -4px; }
 .ramaItem:nth-child(2n) .ramaHilo { height: 100px; }
 .ramaItem:nth-child(3n) .ramaHilo { height: 64px; }
-.ramaFruta { width: clamp(6rem, 13vw, 11rem); height: auto; transition: transform 0.25s ease; }
+.ramaFruta { width: min(11rem, 88%); height: auto; transition: transform 0.25s ease; }
 .ramaLink:hover .ramaFruta { transform: scale(1.06); }
 .ramaEtiqueta {
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin-top: 0.75rem;
-  padding: 0.6rem 1rem;
+  max-width: 100%;
+  padding: 0.6rem 0.75rem;
   border-radius: 0.6rem;
   background: #fff;
   color: #3d0f2b;
@@ -79,6 +82,10 @@ h1, h2, h3 { font-synthesis: none; }
 .portada-berenjena { background: #e9c6dc; }
 .portada-mora { background: #c9dcf0; }
 
+@media (max-width: 960px) {
+  .ramaFrutas { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 1.5rem; }
+  .ramaItem:nth-child(n + 5) .ramaHilo { height: 0; }
+}
 @media (max-width: 640px) {
   .ramaFrutas { display: grid; grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
   .ramaItem:nth-child(n + 3) .ramaHilo { height: 0; }
