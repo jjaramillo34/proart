@@ -122,9 +122,9 @@ export const salones: Salon[] = [
   {
     slug: "zenda",
     nombre: "Zenda",
-    // Calle sin nombre de fruta: le toca la mora, como a Magus.
+    // Calle sin nombre de fruta: le toca la mora. A dos casas de Studio Gaby.
     fruta: "mora",
-    calle: "Luis A. Martínez 423",
+    calle: "Luis A. Martínez",
     barrio: "Cashapamba",
     lat: -1.2402763,
     lng: -78.6284383,
