@@ -120,11 +120,16 @@ export default function RootLayout({
             paddingY="40"
             borderTop
           >
-            <Row maxWidth="l" paddingX="24">
+            <Column maxWidth="l" paddingX="24" gap="8">
               <Text textVariant="body-default-s" onBackground="neutral-medium">
-                Ambato, Ecuador
+                Proyecto de la Carrera de Belleza, PROART · Ambato, Ecuador ·
+                2026
               </Text>
-            </Row>
+              <Text textVariant="body-default-s" onBackground="neutral-medium">
+                Elaborado por Dayana Izurieta, Cristina Bustos León, Jenifer
+                Carrasco y Estefanía Pérez. Tutor: Ing. Mauricio Quispe.
+              </Text>
+            </Column>
           </Row>
         </Column>
       </Providers>
