@@ -128,7 +128,6 @@ export const salones: Salon[] = [
     ],
     telefono: "+593 99 277 4744",
     whatsapp: "593992774744",
-    porConfirmar: true,
     lat: -1.239256,
     lng: -78.629126,
   },
