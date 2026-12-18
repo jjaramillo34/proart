@@ -126,8 +126,8 @@ export const salones: Salon[] = [
     fruta: "mora",
     calle: "Luis A. Martínez 423",
     barrio: "Cashapamba",
-    lat: -1.2399624,
-    lng: -78.6283996,
+    lat: -1.2402763,
+    lng: -78.6284383,
   },
   {
     slug: "studio-gaby",
