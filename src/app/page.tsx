@@ -159,10 +159,10 @@ export default function Inicio() {
           </Heading>
           <Text textVariant="body-default-l" onBackground="neutral-medium">
             Amelia, Nicol&apos;s, Antonio Blanco y Trucco están a pasos uno del
-            otro, y Luna Bloom y Alma Nova un poco más arriba en Los Guaytambos.
-            Eve Linda queda más al norte, en Las Berenjenas, y Magus, Zenda,
-            Studio Gaby y Peluquería Cebra están al otro lado, hacia el centro,
-            en la Luis A. Martínez.
+            otro, y Luna Bloom y Alma Nova, vecinas en el mismo edificio, un
+            poco más arriba en Los Guaytambos. Eve Linda queda más al norte, en
+            Las Berenjenas, y Magus, Zenda, Studio Gaby y Peluquería Cebra están
+            al otro lado, hacia el centro, en la Luis A. Martínez.
           </Text>
         </Column>
         <Mapa />
