@@ -24,8 +24,9 @@ h1, h2, h3 { font-synthesis: none; }
 .ramaMadera { position: relative; z-index: 1; pointer-events: none; display: block; width: 100%; height: 72px; }
 .ramaFrutas {
   list-style: none;
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: repeat(var(--columnas), 1fr);
+  row-gap: 1.5rem;
   max-width: 76rem;
   margin: -46px auto 0;
   padding: 0 1rem;
@@ -46,6 +47,7 @@ h1, h2, h3 { font-synthesis: none; }
 .ramaHilo { width: clamp(4px, 0.54vw, 7px); height: 40px; border-radius: 3px; background: #5b3a29; margin-bottom: -4px; }
 .ramaItem:nth-child(2n) .ramaHilo { height: 100px; }
 .ramaItem:nth-child(3n) .ramaHilo { height: 64px; }
+.ramaFila2 .ramaHilo { height: 0 !important; }
 .ramaFruta { width: min(11rem, 88%); height: auto; transition: transform 0.25s ease; }
 .ramaLink:hover .ramaFruta { transform: scale(1.06); }
 .ramaEtiqueta {

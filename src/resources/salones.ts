@@ -167,4 +167,13 @@ export const salones: Salon[] = [
     lat: -1.2404062,
     lng: -78.6360486,
   },
+  {
+    slug: "alma-nova",
+    nombre: "Alma Nova",
+    fruta: "guaytambo",
+    // A 14 m de Luna Bloom.
+    calle: "Av. Los Guaytambos y Montalvo",
+    lat: -1.2378309,
+    lng: -78.6336488,
+  },
 ];

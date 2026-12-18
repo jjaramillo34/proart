@@ -10,6 +10,8 @@ export const contentType = ogContentType;
 export default async function Image() {
   // Las frutas caben entre x=630 y x=1190, sea cual sea el número de salones.
   const paso = Math.min(108, 460 / Math.max(1, salones.length - 1));
+  // Con muchas frutas, cada una se achica para no taparse.
+  const ancho = Math.round(Math.min(96, paso * 1.35));
   return tarjeta(
     <div
       style={{
@@ -54,7 +56,7 @@ export default async function Image() {
             }}
           />
           <div style={{ display: "flex", marginTop: -26 }}>
-            <FrutaArte fruta={s.fruta} width={96} height={107} />
+            <FrutaArte fruta={s.fruta} width={ancho} height={Math.round(ancho * 1.12)} />
           </div>
         </div>
       ))}

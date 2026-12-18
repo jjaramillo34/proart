@@ -4,6 +4,8 @@ import { FrutaArte } from "./FrutaArte";
 
 /** La rama del inicio: cada salón es una fruta con su etiqueta. */
 export function Rama() {
+  // Hasta 8 salones caben en una fila; con más, se reparten en dos.
+  const columnas = salones.length <= 8 ? salones.length : Math.ceil(salones.length / 2);
   return (
     <nav className="rama" aria-label="Salones">
       <svg className="ramaMadera" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
@@ -12,9 +14,9 @@ export function Rama() {
           fill="#5B3A29"
         />
       </svg>
-      <ul className="ramaFrutas">
-        {salones.map((s) => (
-          <li key={s.slug} className="ramaItem">
+      <ul className="ramaFrutas" style={{ "--columnas": columnas } as React.CSSProperties}>
+        {salones.map((s, i) => (
+          <li key={s.slug} className={i < columnas ? "ramaItem" : "ramaItem ramaFila2"}>
             <Link href={`/salones/${s.slug}`} className="ramaLink">
               <span className="ramaHilo" />
               <FrutaArte fruta={s.fruta} className="ramaFruta" />
