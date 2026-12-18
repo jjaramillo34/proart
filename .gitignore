@@ -42,3 +42,6 @@ next-env.d.ts
 
 # fotos originales y encuestas escaneadas (datos personales): no se publican
 /fotos-originales/
+
+# documentos de trabajo (no son parte del sitio)
+/public/*.docx
