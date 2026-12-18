@@ -160,6 +160,7 @@ export const salones: Salon[] = [
     fruta: "pera",
     calle: "Luis A. Martínez",
     barrio: "Cashapamba",
+    encuadre: "50% 28%",
     lat: -1.2403119,
     lng: -78.6283857,
   },
